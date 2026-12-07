@@ -97,7 +97,7 @@ def scene_gambia(d, x, y, w, h):
         d.rounded_rectangle([cx, y + 18, cx + 52, y + h - 14], 8, fill=c)
         d.ellipse([cx + 8, y + 12, cx + 44, y + 26], fill=(60, 54, 48))
         d.ellipse([cx + 20, y + 34, cx + 32, y + 46], fill=(255, 255, 255))
-    d.text((x + w - 8, y + h - 22), "39.25", font=ft(SANS_B, 15), fill=INK, anchor="ra")
+    d.text((x + 204, y + h - 32), "39.25%", font=ft(SANS_B, 13), fill=(255, 255, 255), anchor="ma")
 
 
 def scene_knesset(d, x, y, w, h):
@@ -124,7 +124,7 @@ def scene_gaza(d, x, y, w, h):
                              x + bx + 13 + c * 16, y + h - bh + 15 + r * 14],
                             fill=(246, 226, 160))
     d.rectangle([x + 52, y + h - 70, x + 88, y + h - 62], fill=(60, 50, 46))
-    d.text((x + 12, y + 8), "6", font=ft(SERIF_B, 26), fill=RED)
+    d.text((x + 150, y + 6), "6", font=ft(SERIF_B, 24), fill=RED)
 
 
 def scene_f1(d, x, y, w, h):
@@ -140,7 +140,7 @@ def scene_f1(d, x, y, w, h):
                (cx + 8, cy + 8)], fill=(200, 40, 40))
     d.ellipse([cx + 8, cy + 4, cx + 24, cy + 18], fill=(15, 15, 15))
     d.ellipse([cx + 64, cy + 2, cx + 80, cy + 16], fill=(15, 15, 15))
-    d.text((x + 14, y + 10), "57", font=ft(SANS_B, 20), fill=(250, 214, 120))
+    d.text((x + 44, y + 8), "57", font=ft(SANS_B, 20), fill=(250, 214, 120))
 
 
 def mini(d, x, y, w, h, kind):
@@ -156,11 +156,11 @@ def mini(d, x, y, w, h, kind):
         d.line([x + 20, y + h - 4, x + 60, y + 12, x + 100, y + h - 4], fill=(200, 210, 224), width=3)
         d.text((x + w - 8, y + 4), "127", font=ft(SANS_B, 15), fill=(255, 255, 255), anchor="ra")
     elif kind == "btc":
-        pts = [(x + 8, y + 6), (x + 60, y + 14), (x + 110, y + h - 6), (x + 150, y + h - 14),
-               (x + w - 10, y + 8)]
+        pts = [(x + 8, y + 4), (x + 60, y + 10), (x + 110, y + h - 4), (x + 150, y + h - 8),
+               (x + w - 10, y + 13)]
         d.line(pts, fill=RED, width=3)
-        d.line([(x + 8, y + 12), (x + w - 8, y + 12)], fill=GREY, width=1)
-        d.text((x + w - 8, y + h - 16), "47,201", font=ft(SANS_B, 12), fill=INK, anchor="ra")
+        d.line([(x + 8, y + 4), (x + w - 8, y + 4)], fill=GREY, width=1)
+        d.text((x + w - 44, y + h - 15), "47,201", font=ft(SANS_B, 11), fill=INK, anchor="ra")
     elif kind == "chess":
         for r in range(3):
             for c in range(6):
@@ -198,7 +198,7 @@ def mini(d, x, y, w, h, kind):
         d.rectangle([x + 30, y + 4, x + 34, y + h - 2], fill=RULE)
         d.rectangle([x + 34, y + 12, x + 74, y + 24], fill=NAVY2)
         d.rectangle([x + 34, y + 18, x + 74, y + 21], fill=RED)
-        d.text((x + w - 8, y + 4), "02:17", font=ft(SANS_B, 13), fill=INK, anchor="ra")
+        d.text((x + w - 8, y + 4), "02:17 WIB", font=ft(SANS_B, 12), fill=INK, anchor="ra")
 
 
 # ---------------- world map (coarse polygons, recognisable) ----------------
@@ -223,9 +223,9 @@ CONTINENTS = [
     [(292, 128), (322, 124), (332, 142), (312, 156), (294, 148)],
 ]
 
-PINS = {1: (176, 92), 2: (216, 62), 3: (234, 74), 4: (246, 58), 5: (226, 42),
-        6: (302, 66), 7: (256, 50), 8: (210, 52), 9: (128, 48), 10: (254, 82),
-        11: (176, 40), 12: (268, 64), 13: (248, 72), 14: (96, 58)}
+PINS = {1: (176, 92), 2: (210, 70), 3: (234, 60), 4: (258, 86), 5: (232, 40),
+        7: (188, 38), 8: (202, 50), 9: (128, 48), 10: (258, 96),
+        11: (170, 30), 12: (272, 64), 13: (248, 72), 14: (96, 58)}
 
 
 def world_map(d, x, y, w, h):
@@ -236,16 +236,17 @@ def world_map(d, x, y, w, h):
         d.polygon(pts, fill=(238, 228, 196), outline=(150, 138, 110))
     for n, (px, py) in PINS.items():
         cx, cy = x + px * sx, y + py * sy
-        d.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=RED, outline=(255, 255, 255), width=1)
-        d.text((cx, cy - 5), str(n), font=ft(SANS_B, 8), fill=(255, 255, 255), anchor="ma")
-    d.text((x + 6, y + h - 14), "pins = story numbers 1-14", font=ft(SANS, 9), fill=GREY)
+        d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=RED, outline=(255, 255, 255), width=1)
+        d.text((cx, cy - 4), str(n), font=ft(SANS_B, 7.5), fill=(255, 255, 255), anchor="ma")
+    d.text((x + 6, y + h - 14), "pins = stories 1-14 except #6 (global market)",
+           font=ft(SANS, 9), fill=GREY)
 
 
 # ---------------- content ----------------
 
 STATS = [
     ("39.25%", "Barrow, Gambia final (IEC)"),
-    ("47", "Eisenkot seats claimed; 61 wins"),
+    ("47", "Eisenkot seats claimed; 61 needed"),
     ("6", "dead in Gaza City, 2 children"),
     ("127", "drones over Ukraine overnight"),
     ("$47,201", "Bitcoin Sunday weekly close"),
@@ -259,55 +260,57 @@ LEADS = [
               "to Darboe's 272,222 (34.50%), all 53 constituencies in. Turnout "
               "68.8%. Saturday's marble vote is settled; Bensouda conceded by "
               "phone, Barrow's party said.",
-         why="Four in ten votes, no runoff: Barrow stays to 2031.",
+         why="Four in ten votes, no runoff: a third term for Barrow.",
          src="IEC via Reuters · AP · QTV", tag="FINAL"),
     dict(n=2, scene=scene_knesset, kick="MIDDLE EAST · ISRAEL — DEADLINE",
          head="\u201cI did it\u201d: Eisenkot claims a government",
-         body="Hours before his mandate expired Sunday midnight, Eisenkot told "
+         body="Hours before his mandate ran out at Sunday's end, Eisenkot told "
               "Herzog he had formed a proposed government, no extension sought. "
-              "His bloc: 47 seats (Yashar 27, Democrats 8, Beiteinu 7, Yesh Atid "
-              "5) of 61 needed. He plans a Knesset vote later this week.",
+              "Bloc: 47 seats (Yashar 27, Democrats 8, Beiteinu 7, Yesh Atid 5) "
+              "of 61 needed. A Knesset vote is due within 7 days of "
+              "notification.",
          why="Netanyahu's era hangs on a vote Eisenkot does not control.",
          src="AP · Reuters · Times of Israel", tag="CONFIRMED"),
     dict(n=3, scene=scene_gaza, kick="ASIA · GAZA CITY — CONFLICT",
          head="Hamas confirms chief killed; 6 dead",
-         body="A pre-dawn strike on an al-Quds Tower flat killed Nafez Sbeih, fifth "
-              "armed-wing head killed since Oct 2023; Hamas confirmed him and "
-              "three other commanders. Health Ministry: 6 killed, incl. Elias "
-              "Zughra, 6, and Bilal Abu Shaaban, 17; 12 wounded. Funerals Sunday; "
-              "they ordered it.",
+         body="A pre-dawn strike on an al-Quds Tower flat killed Nafez Sbeih, "
+              "5th armed-wing head killed since Oct 2023; Hamas confirmed him "
+              "and 3 commanders. Health Ministry: 6 killed, incl. Elias "
+              "Zughra, 6, and Bilal Abu Shaaban, 17; 12 wounded. Netanyahu "
+              "and Katz said they ordered it.",
          why="The Oct 2025 ceasefire absorbs another leadership killing.",
          src="Reuters · NPR · Health Ministry", tag="CONFIRMED"),
     dict(n=4, scene=scene_f1, kick="ASIA · ABU DHABI — FORMULA 1 FINALE",
          head="Verstappen steals finale on lap 57",
          body="From fourth on the grid, Verstappen passed Piastri at Turn 9 on "
               "the penultimate lap to win by 1.672s. Champion Antonelli third "
-              "(+2.315); a 5s penalty dropped Norris to fifth. Polesitter Hadjar "
-              "eighth, ending an 11-year pole-win run.",
-         why="Antonelli's title year ends on 442 points; Verstappen's 5th win.",
+              "(+2.315); a 5s penalty dropped Norris from fourth to fifth, "
+              "behind Russell. Polesitter Hadjar eighth, ending an 11-year "
+              "pole-win run.",
+         why="Antonelli's title year ends on 442 points; Verstappen's 5th win of the season.",
          src="FIA · Formula1.com", tag="FINAL"),
 ]
 
 CARDS = [
     dict(n=5, kind="ukraine", kick="EUROPE · UKRAINE — WAR",
-         head="127 drones; 29 injured",
-         body="Air Force: 127 drones overnight into Sunday, 117 downed, strikes "
-              "at 6 locations. Zaporizhzhia: 29 injured, 4 children "
-              "(Zelensky); FPV killed 2 in Kramatorsk.",
+         head="127 drones overnight",
+         body="Air Force: 127 drones overnight, 117 downed or disabled. "
+              "Zaporizhzhia: 29 injured reported Sunday after Sat-evening "
+              "bombs; FPV killed 2 in Kramatorsk Sun morning.",
          src="Air Force · Zelensky", tag="OFFICIAL"),
     dict(n=6, kind="btc", kick="MARKETS · CRYPTO — WEEKLY CLOSE",
          head="Bitcoin closes at $47,201",
-         body="24:00 UTC close $47,201, +9.6% from Saturday's $43,079. "
-              "Week -21%, above the $44,766 weakest-week line.",
+         body="Close $47,201 at Sunday midnight UTC, +9.6% from $43,079 Sat. "
+              "Week -21.2% from Mon ~$59,927 (Bitstamp), above $44,766 line.",
          src="Finnhub/Binance · CryptoCompass", tag="FINAL"),
     dict(n=7, kind="chess", kick="EUROPE · GENEVA — WORLD CHESS",
          head="Gukesh misses; 6-4",
          body="Game 10: 43-move draw Sunday. Gukesh's exchange sacrifice stood "
               "winning; he missed 25.a4, Sindarov held. Challenger leads 6-4, "
-              "needs 1.5 from four games.",
+              "needs 1.5 from four games to reach 7.5.",
          src="Chess.com · FIDE", tag="FINAL"),
     dict(n=8, kind="cyprus", kick="ASIA · NORTHERN CYPRUS — ELECTION",
-         head="CTP wins, one short",
+         head="CTP leads, one short",
          body="Over 98% counted: CTP 40.3%, 25 of 50 seats, one short of a "
               "majority. UBP 31.6% (18), TDP 3, YDP 3, DP 1. Turnout 62.26% "
               "by late afternoon.",
@@ -316,7 +319,7 @@ CARDS = [
          head="Schumer: no 2028 run",
          body="Schumer, 76, said Sunday he will not run in 2028: \u201cThis is "
               "where we pass the baton.\u201d Just re-elected leader; Democrats "
-              "hold 56-44 next Congress.",
+              "will hold 56-44 next Congress.",
          src="AP · WSJ · NYT", tag="CONFIRMED"),
     dict(n=10, kind="smat", kick="ASIA · NAGPUR — CRICKET FINAL",
          head="Baroda lift SMAT title",
@@ -326,14 +329,14 @@ CARDS = [
     dict(n=11, kind="snooker", kick="EUROPE · YORK — SNOOKER FINAL",
          head="Trump beats Wu 10-6",
          body="Trump's third UK title Sunday night: 10-6 over world champion "
-              "Wu Yize, \u00a3312,500. Wu's 87, 121, 75 cut 8-3 to 8-6; Wu is "
-              "world No. 1 Monday anyway.",
+              "Wu Yize, \u00a3312,500. Wu's 87, 121, 75 cut 8-3 to 8-6; Wu "
+              "becomes world No. 1 Monday anyway.",
          src="TNT Sports · WST", tag="FINAL"),
     dict(n=12, kind="ladakh", kick="ASIA · LADAKH — COUNTING DAY",
-         head="Congress sweeps Ladakh",
-         body="Sunday counting, first simultaneous hill-council polls: Congress "
-              "50-51 of 97 declared, Independents 22, BJP 20, NC 4. "
-              "Turnout 71.85%.",
+         head="Congress leads Ladakh",
+         body="Sunday counting (vote Fri 4 Dec), first simultaneous "
+              "hill-council polls: Congress 50-51 of 97 declared, one seat "
+              "disputed; Independents 22-23, BJP 20, NC 4. Turnout 71.85%.",
          src="DIPR Ladakh · ANI · PC Bureau", tag="COUNTED"),
     dict(n=13, kind="hormuz", kick="MIDDLE EAST · HORMUZ — ENERGY",
          head="Five tankers? No proof",
@@ -343,7 +346,7 @@ CARDS = [
          src="IRGC via IRNA · AP · Reuters", tag="CLAIM"),
     dict(n=14, kind="hood", kick="NORTH AMERICA · FORT HOOD",
          head="Families speak Sunday",
-         body="Shots Sat 13:14 CST; pronounced 13:17 = Sun 02:17 Jakarta. "
+         body="Shots Sat 13:14 CST; pronounced 13:17 CST = Sun 02:17 Jakarta. "
               "Sun: \u201cclosure\u201d (Lunsford), \u201ctears of exhaustion\u201d "
               "(Armstrong). First US military execution since 1961.",
          src="AP · CNN · US Army", tag="FALLOUT"),
@@ -351,38 +354,38 @@ CARDS = [
 
 BRIEFS = [
     ("15", "Shutdown: no deal text by Sun night; deadline Fri 11 Dec [AP]"),
-    ("16", "Iran bar: no offensive-ops money w/o Congress [Roll Call]"),
-    ("17", "Riyadh: coalition said Sun it downed 2 drones [Arab News]"),
-    ("18", "Redkino: blasts 02:00 Moscow Sun; fire out, none hurt [Reuters]"),
-    ("19", "Reko Diq: mine shut Sun after Sat attack killed 8 [officials]"),
-    ("20", "Gaza rain: 103,630 tents flooded; 570 meningitis [WHO]"),
-    ("21", "Azores Sun cleanup: 13 hurt, 23 homeless [Civil Protection]"),
-    ("22", "Narooma: surfer, 22, killed 07:40 local Sun [NSW Police]"),
-    ("23", "Zelensky Sun: 1,750 drones, 1,600+ bombs, 82 missiles/week"),
-    ("24", "Kyiv: CHPP-6 strike cut heat/power Sun; queues 1-3 [Kyiv24]"),
-    ("25", "Doha Forum: day 2 Sun, Gulf security panel [programme]"),
-    ("26", "S. China Sea: US condemned Sat water cannon Sun [US stmt]"),
+    ("16", "Shutdown talks Sun: Iran-war funding bar vs munitions [AP]"),
+    ("17", "2 Houthi drones toward Riyadh destroyed Sun [Arab News]"),
+    ("18", "Redkino: 10+ blasts ~02:00 Moscow Sun [Reuters]"),
+    ("19", "Reko Diq: mine shut Sun; 8 hostages executed Sat [officials]"),
+    ("20", "By Sun: 103,630 Gaza tents flooded; 570 meningitis [WHO]"),
+    ("21", "Azores Sun cleanup: 13 lightly hurt, 23 homeless [Civil Prot.]"),
+    ("22", "Narooma: shark killed surfer, 22, ~07:40 local Sun [NSW Police]"),
+    ("23", "Zelensky Sun: ~1,750 drones, 1,600+ bombs, 82 missiles/week"),
+    ("24", "Kyiv: CHPP-6 strike cut Obolon heat/power Sun [Kyiv24]"),
+    ("25", "Doha Forum: second day held Sunday [forum programme]"),
+    ("26", "S. China Sea: US condemned China's Sat water cannon Sun"),
     ("27", "Finland: 109th Independence Day marked Sun 6 Dec [official]"),
     ("28", "St Nicholas Day Sun; blackout warning tied to it [Zelensky]"),
-    ("29", "Epstein Act II: Sundays-excepted clock paused Sun [Massie]"),
+    ("29", "Epstein Act II: clock paused Sun, ends Wed 16 Dec [Massie]"),
     ("30", "Ecuador: Sunday floods left 1 dead [WMO]"),
     ("31", "Japan: M4.6 quake off Amami islands 05:28 JST Sun [USGS]"),
-    ("32", "Venezuela: Machado convoy attacked Sun; nobody hurt"),
+    ("32", "SMAT: Satyanarayana Raju player of series, 23 wkts [Cricinfo]"),
     ("33", "Modi: Tirupati final day Sun; Madurai 16:45 IST [PIB]"),
     ("34", "SEC: Georgia beat Texas for title overnight Sat-Sun UTC [NYT]"),
-    ("35", "Nigeria: youth group said Sun 30+ killed in Plateau [ST]"),
-    ("36", "Sudan: army vowed Sun to respect UN/aid sites after Nyala [AA]"),
-    ("37", "Australia: heat above 40C Sun; Tasmania back-burns [official]"),
-    ("38", "Gaza toll: 1,739 dead since Oct 2025 ceasefire [Health Min.]"),
+    ("35", "Nigeria: youth group said Sun 30+ killed in Plateau [Straits Times]"),
+    ("36", "Sudan: army vowed Sun to respect UN/aid sites [Anadolu]"),
+    ("37", "Australia: heat above 40\u00b0C Sun; Tasmania back-burns [official]"),
+    ("38", "Reported Sun: 1,739 dead since Oct 2025 ceasefire [Health Min.]"),
 ]
 
-DATECHECK = ("DATE CHECK \u2014 all 38 stories above belong to Sunday 6 December (UTC or the local "
-             "zone stated). Not Sunday, so not counted as Sunday news: Fort Hood shots Sat 13:14 CST "
-             "(#14 is Sunday's fallout) \u00b7 Hormuz explosions claimed Sat evening (#13 is Sunday's "
-             "reopen, still unverified) \u00b7 Azores floods Sat (#20 is Sunday cleanup) \u00b7 Gambia "
-             "vote Sat (#1 is Sunday's declaration) \u00b7 Hadjar's pole Sat (#4 is Sunday's race) "
-             "\u00b7 Fujian fire Fri 23:50, toll 26 \u00b7 MI6 speech Sat \u00b7 Nvidia filing Fri "
-             "\u00b7 Henna UNESCO inscription Thu 3 Dec.")
+DATECHECK = ("DATE CHECK \u2014 each story's Sunday development is dated above (UTC or local zone "
+             "stated). Saturday/Friday elements, labelled as such: Fort Hood shots Sat 13:14 CST "
+             "(#14 Sunday fallout) \u00b7 Hormuz claim Sat eve (#13 Sunday reopen) \u00b7 Azores "
+             "floods Sat (#21 Sunday cleanup) \u00b7 Gambia vote Sat (#1 Sunday declaration) \u00b7 "
+             "Hadjar pole Sat (#4 Sunday race) \u00b7 Zaporizhzhia bombs Sat eve (#5 Sunday toll) "
+             "\u00b7 Ladakh vote Fri 4 Dec (#12 Sunday count) \u00b7 Fujian fire Fri 23:50 toll 26 "
+             "\u00b7 MI6 speech Sat \u00b7 Nvidia filing Fri \u00b7 Henna Thu 3 Dec.")
 
 FOOTER = ("Tags: FINAL = result settled Sunday \u00b7 CONFIRMED = two or more outlets \u00b7 OFFICIAL = "
           "the authority's own count \u00b7 COUNTED = official tally in progress \u00b7 CLAIM = one side, "
@@ -465,13 +468,13 @@ def main():
     # cards
     cw = (W - 2 * M - 4 * 8) / 5.0
     for r in range(2):
-        cy = 504 + r * 166
+        cy = 504 + r * 162
         for i in range(5):
-            small_card(d, M + i * (cw + 8), cy, cw, 162, CARDS[r * 5 + i])
+            small_card(d, M + i * (cw + 8), cy, cw, 158, CARDS[r * 5 + i])
     # map + briefs
-    by = 836
+    by = 828
     d.text((M, by), "WHERE SUNDAY HAPPENED", font=ft(SANS_B, 12), fill=NAVY)
-    world_map(d, M, by + 16, 330, 98)
+    world_map(d, M, by + 16, 330, 100)
     bx = M + 342
     d.text((bx, by), "ALSO ON SUNDAY 6 DECEMBER \u2014 24 MORE, EACH DATED",
            font=ft(SANS_B, 12), fill=NAVY)
@@ -479,11 +482,11 @@ def main():
     for i, (n, text) in enumerate(BRIEFS):
         col, row = divmod(i, 12)
         x = bx + col * (colw + 8)
-        y = by + 16 + row * 9.6
+        y = by + 16 + row * 9.0
         d.text((x, y), n, font=ft(SANS_B, 10), fill=RED)
-        rows = wrap(d, text, ft(SANS, 10.4), colw - 24)
+        rows = wrap(d, text, ft(SANS, 10.2), colw - 24)
         assert len(rows) == 1, (n, rows)
-        d.text((x + 22, y), rows[0], font=ft(SANS, 10.4), fill=INK)
+        d.text((x + 22, y), rows[0], font=ft(SANS, 10.2), fill=INK)
     # date check + footer
     dy = 956
     d.rectangle([M, dy, W - M, dy + 40], fill=(255, 253, 247), outline=RED, width=2)
